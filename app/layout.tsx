@@ -21,6 +21,8 @@ export const viewport: Viewport = {
   maximumScale: 5,
   userScalable: true,
   themeColor: '#3b82f6',
+  // colorScheme lives on viewport since Next 14; on metadata it is ignored with a warning
+  colorScheme: 'dark light',
 }
 
 // Setup metadata for social sharing and SEO
@@ -79,7 +81,6 @@ export const metadata: Metadata = {
     shortcut: '/favicon.ico',
     apple: '/apple-touch-icon.png',
   },
-  colorScheme: "dark light",
   appleWebApp: {
     capable: true,
     title: "Samantha",
