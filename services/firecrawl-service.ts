@@ -38,7 +38,9 @@ export class FirecrawlService {
       try {
         console.log(`Firecrawl: Extracting from ${url} (attempt ${attempt + 1}/${retries + 1})`)
         
-        const response = await fetch('https://api.firecrawl.dev/v1/scrape', {
+        // Firecrawl removed /v1/scrape (410 ENDPOINT_REMOVED) in 2026; v2 takes the same
+        // body and returns the same data.markdown / data.metadata shape.
+        const response = await fetch('https://api.firecrawl.dev/v2/scrape', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

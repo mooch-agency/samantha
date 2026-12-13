@@ -48,6 +48,11 @@ export async function POST(request: Request) {
     if (!text) {
       return NextResponse.json({ error: "Text is required" }, { status: 400 })
     }
+    // Public route on our OpenAI key: extract-url caps articles at 1500 words
+    // (~10k chars), so 20k leaves headroom without letting callers send novels.
+    if (typeof text !== "string" || text.length > 20000) {
+      return NextResponse.json({ error: "Text is too long" }, { status: 413 })
+    }
 
     console.log(`Preprocessing text with ${model}, text length: ${text.length}${title ? `, title: "${title}"` : ""}`)
 

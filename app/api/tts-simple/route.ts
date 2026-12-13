@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server"
 
+// This route is public and spends our OpenAI key, so clamp what callers can ask for.
+// 4096 chars is OpenAI's own per-request TTS limit; the client already chunks below it.
+const MAX_TTS_CHARS = 4096
+const ALLOWED_TTS_MODELS = new Set(["tts-1", "tts-1-hd", "gpt-4o-mini-tts"])
+
 export async function POST(request: Request) {
   try {
     // Check if API key is available
@@ -60,6 +65,10 @@ export async function GET(request: Request) {
 }
 
 async function generateSpeech(apiKey: string, text: string, voice: string, speed: number, model: string) {
+  if (text.length > MAX_TTS_CHARS) {
+    return NextResponse.json({ error: `Text must be ${MAX_TTS_CHARS} characters or fewer` }, { status: 413 })
+  }
+  if (!ALLOWED_TTS_MODELS.has(model)) model = "tts-1"
   console.log(
     `Calling OpenAI TTS API with model: ${model}, voice: ${voice}, speed: ${speed}, text length: ${text.length}`,
   )
