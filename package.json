@@ -84,7 +84,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "postcss": "^8.5.35",
-    "sharp": "^0.34.5",
+    "sharp": "^0.35.5",
     "tailwindcss": "^3.4.19",
     "to-ico": "^1.1.5",
     "typescript": "^5.9.3"
@@ -92,6 +92,12 @@
   "pnpm": {
     "ignoredBuiltDependencies": [
       "sharp"
-    ]
+    ],
+    "overrides": {
+      "form-data@^2": "^2.5.6",
+      "jpeg-js@^0": "^0.4.4",
+      "minimist@^0": "^0.2.4",
+      "postcss@^8": "^8.5.23"
+    }
   }
 }
